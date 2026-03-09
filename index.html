@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+	<meta charset="UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"> 
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>籃球社</title>
+	<link rel="stylesheet" type="text/css" href="css/normalize.css" /><!--CSS RESET-->
+	<link rel="stylesheet" type="text/css" href="css/htmleaf-demo.css"><!--演示页面样式，使用时可以不引用-->
+	<link href="css/timeTo.css" type="text/css" rel="stylesheet"/>
+	<style>
+		/*.countdown-3{font-size: 16px;}*/
+        *{padding:0; margin: 0;}
+        body{ background-size: 100% 100%;  background-repeat: no-repeat; }
+        .first{}
+        #askey{}
+        #countdown-3{ text-align: center; }
+        #fraction{ text-align: center;   }
+        #fraction ul li{ display: inline-block;  color:yellow; text-align: center; margin-left:8%; margin-right: 8%;  }
+        #row{text-align: center; margin-top:16%}
+        #row ul li{ display: block;}
+        #row ul li a{ color:red; text-decoration: none; font-size: 36px; }
+        .ui-loader{display:none;}
+    </style>
+</head>
+<body>
+	 
+	  <div id='askey'>
+
+       <div id="countdown-3"  class="timeTo timeTo-black" ></div>
+       <div id="row">
+            <ul>
+              <li><a href="javascript:false;" onclick="countdown(10)">10分鐘</a></li>
+
+              <li> <a href="javascript:false;" onclick="countdown(8)">8分鐘</a></li>
+              <li><input class='number' onchange="countdownOnchange()"></li>
+          </ul>
+      </div>      
+      <div id="fraction">
+          <ul>
+              <li>0</li>
+
+              <li>0</li>
+          </ul>
+      </div>
+    </div>
+
+ 
+
+    
+	
+	<script src="js/jquery-1.11.0.min.js" type="text/javascript"></script>
+	<script src="js/jquery.time-to.js"></script>
+  <script src="js/jquery.mobile-1.4.5.min.js" type="text/javascript"></script>
+    <script>
+      $(document).ready(function(){  bgImageTotal=10;  randomNumber = Math.round(Math.random()*(bgImageTotal-1))+1;  imgPath=('./img/'+randomNumber+'.jpg');  $('body').css('background-image', ('url("'+imgPath+'")'));});
+       function countdownOnchange(){
+            var number =$(".number").val();
+            countdown(number);
+
+       }
+       function countdown(items){
+            var item =items * 60;
+            console.log(item);
+            $('#countdown-3').timeTo({
+               seconds:item,
+               displayHours: false,
+               theme: "black",
+               displayCaptions: false,
+               countdown:true,
+               fontSize: 16,
+               start:true, 
+               lang: 'es'
+            });
+            anew();
+       }
+       $("#fraction").find("ul li").click(function(){
+            var num = $(this).text();
+
+            num = Number(num) +1;
+            $(this).text(num);
+       }); 
+       $("#fraction").find("ul li").on("swipe",function(){
+            var num = $(this).text();
+            if(num >0){
+                   num = Number(num) -1;
+            }
+           
+            $(this).text(num);
+       });
+       function anew(){
+          $("#fraction").find("ul li").text(0);
+       } 
+       var $width =Math.trunc($(window).width()/6.5);
+       var $height =Math.trunc($(window).height()/6.5);
+       if($width < $height){
+             $width =Math.trunc($(window).width()/4.5);
+             $height =Math.trunc($(window).height()/4.5);
+             $("#askey").css("margin-top","50%");
+       }
+        $("#fraction").css("font-size",$width);
+        $("#fraction").find("ul li").css("width", $width*1.2) ;
+       
+        console.log($width,$height) ; 
+       $(window).resize(function(){
+              
+            console.log($width,$height) ;   
+       })
+        $('#countdown-3').timeTo({
+           seconds:600,
+           displayHours: false,
+            theme: "black",
+            displayCaptions: false,
+            countdown:true,
+            fontSize: $width,
+            start:false, 
+            lang: 'es'
+        });
+    </script>
+</body>
+</html>
